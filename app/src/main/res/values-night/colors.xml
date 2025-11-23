@@ -135,10 +135,6 @@
 
     <!-- Month Item Colors -->
     <color name="month_item_bg">#1F2937</color>
-    <color name="month_item_bg_selected">#60A5FA</color>
-    <color name="month_item_text_selected">#FFFFFF</color>
-    <color name="month_item_text_enabled">#FFFFFF</color>
-    <color name="month_item_text_disabled">#4B5563</color>
 
     <!-- ==================== MONTH NAVIGATION (DARK MODE) ==================== -->
     <color name="navigation_card_background">#1F2937</color>
@@ -153,4 +149,43 @@
     <color name="colorOutline">#475569</color>
     <color name="gray_50">#F9FAFB</color>
     <color name="gray_200">#E5E7EB</color>
+
+
+
+
+    <!-- Month Item - DARK MODE -->
+    <color name="month_item_bg_enabled">#FFFFFF</color>         <!-- Nền trắng (giống Light) -->
+    <color name="month_item_bg_selected">#60A5FA</color>        <!-- Nền xanh sáng khi chọn -->
+    <color name="month_item_bg_disabled">#F3F4F6</color>        <!-- Nền xám nhạt -->
+    <color name="month_item_border">#E5E7EB</color>             <!-- Viền xám nhạt -->
+
+    <color name="month_item_text_selected">#FFFFFF</color>      <!-- Text trắng khi chọn -->
+    <color name="month_item_text_enabled">#1F2937</color>       <!-- Text đen đậm (giống Light) -->
+    <color name="month_item_text_disabled">#D1D5DB</color>      <!-- Text xám nhạt -->
+
+    <color name="icon_bg">#334155</color>   <!-- nền chip tối -->
+
+    <!-- Month Selector Item - DARK MODE -->
+    <color name="month_selector_bg_default">#FFFFFF</color>
+    <color name="month_selector_bg_active">#60A5FA</color>
+    <color name="month_selector_bg_inactive">#F3F4F6</color>
+    <color name="month_selector_border">#E5E7EB</color>
+
+    <color name="month_selector_text_default">#1F2937</color>          <!-- ĐEN ĐẬM -->
+    <color name="month_selector_text_on_selected">#FFFFFF</color>
+    <color name="month_selector_text_inactive">#9CA3AF</color>         <!-- XÁM VỪA -->
+
+
+    <color name="category_item_bg">#1E293B</color>          <!-- Card tối NAVY -->
+    <color name="icon_container_bg">#334155</color>         <!-- Xám xanh -->
+    <color name="icon_on_container">#E5E7EB</color>         <!-- Trắng xám -->
+
+
+    <color name="card_bg">#1E293B</color>
+
+    <color name="badge_bg">#064E3B</color>
+
+    <color name="form_selector_bg">#1E293B</color>
+
+
 </resources>

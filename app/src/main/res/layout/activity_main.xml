@@ -4,238 +4,751 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:paddingTop="40dp"
-    android:background="#F7F9FC"
+    android:background="@color/background_primary"
     tools:context=".MainActivity">
 
-    <androidx.appcompat.widget.Toolbar
-        android:id="@+id/toolbar"
+    <!-- Status Bar Overlay -->
+    <View
+        android:id="@+id/statusBarOverlay"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:background="?attr/colorPrimary"
-        android:elevation="4dp"
-        android:theme="@style/ThemeOverlay.AppCompat.ActionBar"
-        android:visibility="gone" />
+        android:layout_height="0dp"
+        android:layout_alignParentTop="true"
+        android:background="@drawable/gradient_primary_dark" />
 
-
-    <!-- Header -->
-    <LinearLayout
-        android:id="@+id/headerLayout"
+    <!-- Main Content ScrollView -->
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:gravity="center"
-        android:padding="20dp"
-        android:background="@drawable/bg_header_green"
-        android:layout_marginBottom="16dp"
-        android:layout_below="@id/toolbar"
-        android:elevation="2dp">
+        android:layout_height="match_parent"
+        android:layout_above="@id/bottomNavigation"
+        android:background="@drawable/bg_blur_fade"
+        android:fillViewport="true"
+        android:scrollbars="none">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="TỔNG CHI TIÊU"
-            android:textSize="20sp"
-            android:textColor="#EEF3FF"
-            android:letterSpacing="0.01"
-            android:layout_marginBottom="6dp"/>
-
-        <TextView
-            android:id="@+id/tvTotalAmount"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="0 VNĐ"
-            android:textSize="28sp"
-            android:textColor="#FFFFFF"
-            android:textStyle="bold"/>
-    </LinearLayout>
-
-    <!-- Nút xem tất cả đặt trên -->
-    <TextView
-        android:id="@+id/tvSeeAll"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/headerLayout"
-        android:layout_alignParentEnd="true"
-        android:layout_marginEnd="20dp"
-        android:clickable="true"
-        android:focusable="true"
-        android:text="XEM THỐNG KÊ HÀNG THÁNG"
-        android:textColor="#2D9431"
-        android:textStyle="bold" />
-
-    <!-- Danh sách chỉ hiển thị 2 item -->
-    <androidx.cardview.widget.CardView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/tvSeeAll"
-        app:cardCornerRadius="12dp"
-        app:cardElevation="6dp"
-        app:cardBackgroundColor="@android:color/white"
-        app:cardUseCompatPadding="true">
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvExpenses"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="450dp"
-            android:padding="12dp"
-            android:clipToPadding="false"
-            android:overScrollMode="ifContentScrolls"
-            android:scrollbars="vertical"/>
-    </androidx.cardview.widget.CardView>
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
 
+            <!-- Enhanced Header with Card Design -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/headerCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:backgroundTint="@color/transparent"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="12dp"
+                app:cardUseCompatPadding="true">
 
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="16dp"
+                    app:cardCornerRadius="24dp"
+                    app:cardElevation="8dp"
+                    app:strokeWidth="0dp"
+                    app:cardBackgroundColor="@android:color/transparent">
 
+                    <!-- Gradient Background -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/gradient_primary_card"
+                        android:orientation="vertical"
+                        android:padding="24dp">
 
-    <!-- Bottom Navigation -->
+                        <!-- Header với Icon và Label -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="8dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <!-- Wallet Icon với background circle -->
+                            <androidx.cardview.widget.CardView
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:layout_marginEnd="12dp"
+                                app:cardCornerRadius="20dp"
+                                app:cardElevation="0dp"
+                                app:cardBackgroundColor="@color/overlay_dark">
+
+                                <ImageView
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/ic_wallet"
+                                    app:tint="@android:color/white" />
+
+                            </androidx.cardview.widget.CardView>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:layout_gravity="center"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/i1"
+                                    android:text="@string/home_balance_label"
+                                    android:textColor="@color/text_primary"
+                                    android:textStyle="bold"
+                                    android:textSize="20sp" />
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                        <!-- Balance Amount -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:layout_marginBottom="24dp"
+                            android:gravity="center"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tvCurrentBalance"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/p1"
+                                android:text="0"
+                                android:textColor="@color/icon_on_container"
+                                android:textSize="36sp"
+                                android:letterSpacing="-0.02"
+                                android:shadowColor="#FF6F00"
+                                android:shadowDx="0"
+                                android:shadowDy="2"
+                                android:shadowRadius="4" />
+                        </LinearLayout>
+
+                        <!-- Income/Expense Cards -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:weightSum="2">
+
+                            <!-- Income Card -->
+                            <com.google.android.material.card.MaterialCardView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="8dp"
+                                android:layout_weight="1"
+                                app:cardCornerRadius="16dp"
+                                app:cardElevation="0dp"
+                                app:strokeWidth="0dp"
+                                app:cardBackgroundColor="@color/card_background">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="start"
+                                    android:orientation="vertical"
+                                    android:padding="16dp">
+
+                                    <!-- Icon và Label -->
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginBottom="8dp"
+                                        android:gravity="center_vertical"
+                                        android:orientation="horizontal">
+
+                                        <ImageView
+                                            android:layout_width="20dp"
+                                            android:layout_height="20dp"
+                                            android:layout_marginEnd="6dp"
+                                            android:src="@drawable/ic_arrow_up_circle"
+                                            app:tint="@color/success" />
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="@font/inter_medium"
+                                            android:text="@string/home_income_label"
+                                            android:textColor="@color/success"
+                                            android:textSize="12sp" />
+                                    </LinearLayout>
+
+                                    <!-- Amount -->
+                                    <TextView
+                                        android:id="@+id/tvTotalIncome"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:fontFamily="@font/inter_bold"
+                                        android:text="0 đ"
+                                        android:textColor="@color/success"
+                                        android:textSize="18sp" />
+
+                                </LinearLayout>
+                            </com.google.android.material.card.MaterialCardView>
+
+                            <!-- Expense Card -->
+                            <com.google.android.material.card.MaterialCardView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:layout_weight="1"
+                                app:cardCornerRadius="16dp"
+                                app:cardElevation="0dp"
+                                app:strokeWidth="0dp"
+                                app:cardBackgroundColor="@color/card_background">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="start"
+                                    android:orientation="vertical"
+                                    android:padding="16dp">
+
+                                    <!-- Icon và Label -->
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginBottom="8dp"
+                                        android:gravity="center_vertical"
+                                        android:orientation="horizontal">
+
+                                        <ImageView
+                                            android:layout_width="20dp"
+                                            android:layout_height="20dp"
+                                            android:layout_marginEnd="6dp"
+                                            android:src="@drawable/ic_arrow_down_circle"
+                                            app:tint="@color/error" />
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="@font/inter_medium"
+                                            android:text="@string/home_expense_label"
+                                            android:textColor="@color/error"
+                                            android:textSize="12sp" />
+                                    </LinearLayout>
+
+                                    <!-- Amount -->
+                                    <TextView
+                                        android:id="@+id/tvTotalExpense"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:fontFamily="@font/inter_bold"
+                                        android:text="0 đ"
+                                        android:textColor="@color/error"
+                                        android:textSize="18sp" />
+
+                                </LinearLayout>
+                            </com.google.android.material.card.MaterialCardView>
+
+                        </LinearLayout>
+
+                        <!-- Quick Action Buttons (Optional) -->
+                        <LinearLayout
+                            android:id="@+id/layoutQuickActions"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:orientation="horizontal"
+                            android:gravity="center"
+                            android:visibility="gone">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnAddIncome"
+                                style="@style/Widget.Material3.Button.TonalButton"
+                                android:layout_width="0dp"
+                                android:layout_height="40dp"
+                                android:layout_weight="1"
+                                android:layout_marginEnd="8dp"
+                                android:text="Thu nhập"
+                                android:textSize="13sp"
+                                android:textAllCaps="false"
+                                app:icon="@drawable/ic_add_24"
+                                app:iconSize="18dp"
+                                app:iconGravity="textStart"
+                                app:cornerRadius="12dp"
+                                app:backgroundTint="@color/card_background"
+                                android:textColor="@color/success" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnAddExpense"
+                                style="@style/Widget.Material3.Button.TonalButton"
+                                android:layout_width="0dp"
+                                android:layout_height="40dp"
+                                android:layout_weight="1"
+                                android:layout_marginStart="8dp"
+                                android:text="Chi tiêu"
+                                android:textSize="13sp"
+                                android:textAllCaps="false"
+                                app:icon="@drawable/ic_add_24"
+                                app:iconSize="18dp"
+                                app:iconGravity="textStart"
+                                app:cornerRadius="12dp"
+                                app:backgroundTint="@color/card_background"
+                                android:textColor="@color/error" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </androidx.cardview.widget.CardView>
+
+            <!-- ============ BANNER SECTION ============ -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/bannerCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginBottom="20dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="8dp"
+                app:cardUseCompatPadding="false">
+
+                <!-- ViewPager2 cho banner carousel -->
+                <androidx.viewpager2.widget.ViewPager2
+                    android:id="@+id/bannerViewPager"
+                    android:layout_width="match_parent"
+                    android:layout_height="160dp" />
+
+                <!-- Indicator dots -->
+                <LinearLayout
+                    android:id="@+id/bannerIndicator"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|center_horizontal"
+                    android:layout_marginBottom="12dp"
+                    android:orientation="horizontal"
+                    android:padding="8dp" />
+            </androidx.cardview.widget.CardView>
+            <!-- ============ END BANNER SECTION ============ -->
+
+            <!-- Enhanced Month Navigation -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:layout_marginHorizontal="20dp"
+                android:backgroundTint="@color/navigation_card_background"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="8dp">
+
+                <LinearLayout
+                    android:id="@+id/monthNavigationLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="20dp">
+
+                    <!-- Previous Month Button -->
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/cardPrevMonth"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:backgroundTint="@color/nav_button_background"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?android:attr/selectableItemBackground"
+                        app:cardCornerRadius="24dp"
+                        app:cardElevation="4dp">
+
+                        <ImageView
+                            android:id="@+id/btnPrevMonth"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="Tháng trước"
+                            android:src="@drawable/ic_arrow_left"
+                            app:tint="@color/nav_icon_color" />
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Month Selector -->
+                    <LinearLayout
+                        android:id="@+id/monthSelectorLayout"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="20dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/ripple_month_selector"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingVertical="16dp">
+
+                        <TextView
+                            android:id="@+id/tvCurrentMonth"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_bold"
+                            android:gravity="center"
+                            android:text="Tháng 12"
+                            android:textColor="@color/month_display_text"
+                            android:textSize="20sp" />
+
+                        <TextView
+                            android:id="@+id/tvCurrentYear"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:fontFamily="@font/inter_medium"
+                            android:text="2024"
+                            android:textColor="@color/year_display_text"
+                            android:textSize="14sp" />
+
+                    </LinearLayout>
+
+                    <!-- Next Month Button -->
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/cardNextMonth"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:backgroundTint="@color/nav_button_background"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?android:attr/selectableItemBackground"
+                        app:cardCornerRadius="24dp"
+                        app:cardElevation="4dp">
+
+                        <ImageView
+                            android:id="@+id/btnNextMonth"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="Tháng sau"
+                            android:src="@drawable/ic_arrow_right"
+                            app:tint="@color/nav_icon_color" />
+                    </androidx.cardview.widget.CardView>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Statistics Button -->
+            <TextView
+                android:id="@+id/tvSeeAll"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:layout_marginBottom="20dp"
+                android:layout_marginEnd="32dp"
+                android:background="@drawable/ripple_stats_button"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/i1"
+                android:letterSpacing="0.05"
+                android:padding="12dp"
+                android:text="@string/home_stats_detail_btn"
+                android:textColor="@color/primary"
+                android:textSize="13sp"
+                android:drawablePadding="8dp"
+                app:drawableTint="@color/primary" />
+
+            <!-- Enhanced TabLayout -->
+            <com.google.android.material.tabs.TabLayout
+                android:id="@+id/tabLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:background="@drawable/bg_tab_layout"
+                android:elevation="2dp"
+                app:tabGravity="fill"
+                app:tabIndicatorColor="@color/primary"
+                app:tabIndicatorHeight="3dp"
+                app:tabMode="fixed"
+                app:tabSelectedTextColor="@color/primary"
+                app:tabTextAppearance="@style/TabTextAppearance"
+                app:tabTextColor="@color/background_dark" />
+
+            <!-- ViewPager2 -->
+            <androidx.viewpager2.widget.ViewPager2
+                android:id="@+id/viewPager"
+                android:layout_width="match_parent"
+                android:layout_height="400dp"
+                android:layout_marginBottom="80dp"
+                android:layout_marginTop="8dp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Enhanced Bottom Navigation -->
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNavigation"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
         android:background="@drawable/bg_bottom_nav"
+        android:elevation="16dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="8dp"
+        app:itemIconSize="22dp"
         app:itemIconTint="@color/nav_item_colors"
         app:itemTextColor="@color/nav_item_colors"
         app:labelVisibilityMode="labeled"
         app:menu="@menu/bottom_nav_menu"
-        android:elevation="8dp"/>
+        app:itemActiveIndicatorStyle="@style/NoIndicator" />
 
-    <!-- FAB -->
+    <!-- Enhanced FAB -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabAdd"
+        android:src="@drawable/ic_add_enhanced"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_above="@id/bottomNavigation"
         android:layout_centerHorizontal="true"
-        android:layout_marginBottom="-20dp"
-        android:contentDescription="Thêm chi tiêu mới"
-        android:src="@drawable/ic_add"
-        app:backgroundTint="#2160F3"
-        app:tint="#FFFFFF"
-        app:elevation="10dp" />
+        android:layout_marginBottom="-28dp"
+        android:contentDescription="Thêm giao dịch mới"
+        app:backgroundTint="@color/primary"
+        app:elevation="12dp"
+        app:fabSize="normal"
+        app:hoveredFocusedTranslationZ="16dp"
+        app:pressedTranslationZ="8dp"
+        app:rippleColor="@color/primary_dark"
+        app:tint="@color/white" />
 
-    <!-- Form (overlay) -->
-    <LinearLayout
-        android:id="@+id/formLayout"
+    <!-- Enhanced Form Overlay -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/formCard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:background="@drawable/bg_form"
-        android:padding="20dp"
-        android:visibility="gone"
-        android:elevation="12dp"
         android:layout_centerInParent="true"
-        android:layout_margin="20dp">
+        android:layout_marginHorizontal="24dp"
+        android:backgroundTint="@color/card_background"
+        android:visibility="gone"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="20dp">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Thêm chi tiêu mới"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:textColor="#1B1F2A"
-            android:gravity="center"
-            android:layout_marginBottom="12dp"/>
-
-        <!-- Số tiền -->
-        <com.google.android.material.textfield.TextInputLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            app:boxStrokeColor="#9BB1FF"
-            app:boxStrokeWidth="1dp"
-            app:boxStrokeWidthFocused="2dp"
-            app:boxCornerRadiusTopStart="12dp"
-            app:boxCornerRadiusTopEnd="12dp"
-            app:boxCornerRadiusBottomStart="12dp"
-            app:boxCornerRadiusBottomEnd="12dp">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etAmount"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Số tiền"
-                android:inputType="number"
-                android:maxLines="1"/>
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <!-- Mô tả -->
-        <com.google.android.material.textfield.TextInputLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            app:boxStrokeColor="#9BB1FF"
-            app:boxStrokeWidth="1dp"
-            app:boxStrokeWidthFocused="2dp"
-            app:boxCornerRadiusTopStart="12dp"
-            app:boxCornerRadiusTopEnd="12dp"
-            app:boxCornerRadiusBottomStart="12dp"
-            app:boxCornerRadiusBottomEnd="12dp">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etDescription"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Mô tả"
-                android:maxLines="1"/>
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <!-- NHÓM (Spinner cho categories) -->
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Nhóm chi tiêu"
-            android:textColor="#4A5568"
-            android:textSize="14sp"
-            android:layout_marginBottom="6dp" />
-
-        <Spinner
-            android:id="@+id/spinnerCategory"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:spinnerMode="dropdown"
-            android:background="@android:drawable/editbox_background"
-            android:layout_marginBottom="12dp" />
-
-        <!-- Ngày -->
-        <Button
-            android:id="@+id/btnDate"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:text="Chọn ngày"
-            android:layout_marginBottom="12dp"
-            android:textColor="#FFFFFF"
-            android:textAllCaps="false"
-            android:textSize="15sp"
-            android:background="@drawable/btn_primary_blue"/>
-
-        <!-- Actions -->
         <LinearLayout
+            android:id="@+id/formLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="end">
+            android:orientation="vertical"
+            android:padding="32dp">
 
-            <Button
-                android:id="@+id/btnCancel"
-                android:layout_width="wrap_content"
-                android:layout_height="42dp"
-                android:text="Hủy"
-                android:textAllCaps="false"
-                android:textSize="15sp"
-                android:background="@drawable/btn_outline_blue"
-                android:layout_marginEnd="8dp"/>
+            <!-- Form Header -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-            <Button
-                android:id="@+id/btnSave"
-                android:layout_width="wrap_content"
-                android:layout_height="42dp"
-                android:text="Lưu"
+                <ImageView
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_marginEnd="12dp"
+                    android:src="@drawable/ic_receipt_long"
+                    app:tint="@color/primary" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/inter_bold"
+                    android:text="@string/home_fab_add_cd"
+                    android:textColor="@color/text_primary"
+                    android:textSize="22sp" />
+
+                <ImageView
+                    android:id="@+id/btnCloseForm"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:background="@drawable/ripple_circle"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_close"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:tint="@color/text_secondary"
+                    android:contentDescription="Đóng" />
+            </LinearLayout>
+
+            <!-- Transaction Type Selector -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                app:cardBackgroundColor="@color/form_selector_bg"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/gray_200"
+                app:strokeWidth="1dp">
+
+                <RadioGroup
+                    android:id="@+id/rgTransactionType"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="8dp">
+
+                    <com.google.android.material.radiobutton.MaterialRadioButton
+                        android:id="@+id/rbExpense"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:buttonTint="@color/error"
+                        android:checked="true"
+                        android:fontFamily="@font/inter_medium"
+                        android:padding="12dp"
+                        android:text="@string/home_expense_label"
+                        android:textColor="@color/text_primary" />
+
+                    <com.google.android.material.radiobutton.MaterialRadioButton
+                        android:id="@+id/rbIncome"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:buttonTint="@color/success"
+                        android:fontFamily="@font/inter_medium"
+                        android:padding="12dp"
+                        android:text="@string/home_income_label"
+                        android:textColor="@color/text_primary" />
+                </RadioGroup>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Amount Input -->
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:boxCornerRadiusBottomEnd="16dp"
+                app:boxCornerRadiusBottomStart="16dp"
+                app:boxCornerRadiusTopEnd="16dp"
+                app:boxCornerRadiusTopStart="16dp"
+                app:boxStrokeColor="@color/primary"
+                app:boxStrokeWidth="2dp"
+                app:hintTextColor="@color/primary"
+                app:startIconTint="@color/primary">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etAmount"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/inter_regular"
+                    android:hint="@string/home_amount_hint"
+                    android:inputType="number"
+                    android:padding="16dp"
+                    android:textSize="16sp" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Description Input -->
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:boxCornerRadiusBottomEnd="16dp"
+                app:boxCornerRadiusBottomStart="16dp"
+                app:boxCornerRadiusTopEnd="16dp"
+                app:boxCornerRadiusTopStart="16dp"
+                app:boxStrokeColor="@color/primary"
+                app:boxStrokeWidth="2dp"
+                app:hintTextColor="@color/primary"
+                app:startIconTint="@color/primary">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etDescription"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/inter_regular"
+                    android:hint="@string/home_description_hint"
+                    android:padding="16dp"
+                    android:textSize="16sp" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Category Spinner -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/primary"
+                app:strokeWidth="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+
+                    <Spinner
+                        android:id="@+id/spinnerCategory"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@android:color/transparent"
+                        android:spinnerMode="dropdown" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Date Picker Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDate"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginBottom="24dp"
+                android:fontFamily="@font/inter_medium"
+                android:text="@string/home_date_button"
                 android:textAllCaps="false"
-                android:textSize="15sp"
-                android:textColor="#FFFFFF"
-                android:background="@drawable/btn_primary_blue"/>
+                android:textColor="@color/primary"
+                android:textSize="16sp"
+                app:cornerRadius="16dp"
+                app:icon="@drawable/ic_calendar_today"
+                app:iconGravity="start"
+                app:iconPadding="12dp"
+                app:iconTint="@color/primary"
+                app:strokeColor="@color/primary"
+                app:strokeWidth="2dp" />
+
+            <!-- Action Buttons -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="end"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCancel"
+                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="12dp"
+                    android:fontFamily="@font/inter_medium"
+                    android:text="@string/common_cancel"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="16sp"
+                    app:cornerRadius="12dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSave"
+                    style="@style/Widget.MaterialComponents.Button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:fontFamily="@font/inter_bold"
+                    android:text="@string/home_save_transaction"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    app:cornerRadius="12dp"
+                    app:elevation="4dp"
+                    android:backgroundTint="@color/primary" />
+            </LinearLayout>
         </LinearLayout>
+    </androidx.cardview.widget.CardView>
 
-    </LinearLayout>
+    <!-- Dim Overlay for Form -->
+    <View
+        android:id="@+id/dimOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/overlay_dark"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone" />
+
 </RelativeLayout>

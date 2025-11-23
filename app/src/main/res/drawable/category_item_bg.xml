@@ -1,4 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<selector xmlns:android="http://schemas.android.com/apk/res/android">
-  
-</selector>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Background gradient đẹp -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:startColor="#E8EAF6"
+                android:endColor="#F5F5FF"
+                android:angle="135"
+                android:type="linear" />
+        </shape>
+    </item>
+
+    <!-- Chevron icon ở góc -->
+    <item
+        android:width="20dp"
+        android:height="20dp"
+        android:gravity="end|center_vertical"
+        android:right="14dp"
+        android:drawable="@drawable/ic_chevron_down" />
+</layer-list>

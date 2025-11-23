@@ -1,4 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
-<selector xmlns:android="http://schemas.android.com/apk/res/android">
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
 
-</selector>
+    <!-- Tòa nhà chính -->
+    <path
+        android:fillColor="#37474F"
+        android:pathData="M4,20h16v-12h-16z"/>
+
+    <!-- Cửa chính -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M10,20v-4h4v4z"/>
+
+    <!-- Các ô cửa sổ -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M6,10h2v2H6z"/>
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M10,10h2v2h-2z"/>
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M14,10h2v2h-2z"/>
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M18,10h2v2h-2z"/>
+
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M6,14h2v2H6z"/>
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M10,14h2v2h-2z"/>
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M14,14h2v2h-2z"/>
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M18,14h2v2h-2z"/>
+</vector>

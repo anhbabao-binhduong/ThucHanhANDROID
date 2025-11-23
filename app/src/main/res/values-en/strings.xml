@@ -1,3 +1,388 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Bottom nav -->
+    <string name="nav_home">Home</string>
+    <string name="nav_stats">Statistics</string>
+    <string name="nav_tips">Tips</string>
+    <string name="nav_account">Account</string>
+
+    <!-- Profile -->
+    <string name="edit_profile">Edit profile</string>
+    <string name="security">Security &amp; password</string>
+    <string name="notifications">Overspend alert</string>
+    <string name="language">Language</string>
+    <string name="about">About</string>
+    <string name="login">Login</string>
+    <string name="logout">Logout</string>
+    <string name="language_vi">Vietnamese</string>
+    <string name="language_en">English</string>
+    <string name="choose_language">Choose language</string>
+
+    <!-- Statistic -->
+    <string name="month_prefix">Month: %1$s</string>
+    <string name="dialog_cancel">Cancel</string>
+    <string name="dialog_confirm">Done</string>
+    <string name="pie_expense">Expense</string>
+    <string name="pie_income">Income</string>
+    <string name="empty_expense">📝 No expense data yet\n\n💡 Start logging your spending to track finances!</string>
+    <string name="empty_income">📝 No income data yet\n\n💡 Add income sources to see distribution!</string>
+    <string name="empty_chart">No data</string>
+    <string name="center_total">Total</string>
+    <string name="label_income">Income</string>
+    <string name="label_expense">Expense</string>
+
+    <!-- Common -->
+    <string name="ok">OK</string>
+    <string name="no_data">No data</string>
+    <string name="err_no_image_selected">No image selected</string>
+    <string name="msg_uploading_image">Uploading to Cloudinary…</string>
+    <string name="msg_upload_success">Image uploaded</string>
+    <string name="err_upload_failed">Upload failed: %1$s</string>
+    <string name="err_display_name_required">Please enter a display name</string>
+    <string name="msg_profile_updated">Profile updated successfully</string>
+
+    <string name="currency_vnd_short">VND</string>
+    <string name="amount_with_unit">%1$s %2$s</string>
+
+    <string name="no_description">No description</string>
+
+    <string name="dialog_save">Save</string>
+    <string name="edit_expense_title">Edit expense</string>
+
+    <string name="confirm_delete_title">Delete confirmation</string>
+    <string name="confirm_delete_message">Are you sure you want to delete “%1$s”?\n\nAmount: %2$s</string>
+    <string name="action_delete">Delete</string>
+
+    <string name="toast_deleted_ok">Deleted successfully</string>
+    <string name="toast_deleted_fail">Error: %1$s</string>
+    <string name="toast_updated_ok">Updated successfully</string>
+
+    <string name="err_amount_invalid">Please enter a valid amount</string>
+    <string name="err_date_required">Please select a date</string>
+    <string name="err_generic">Error: %1$s</string>
+
+    <!-- Tabs -->
+    <string name="edit_income_title">Edit income</string>
+    <string name="tab_expense">Expense</string>
+    <string name="tab_income">Income</string>
+
+    <!-- Login -->
+    <string name="need_login">You need to sign in to use this feature</string>
+
+    <!-- Save transaction -->
+    <string name="err_amount_too_large">Amount is too large</string>
+    <string name="pick_date_placeholder">Pick a date</string>
+    <string name="saving">Saving...</string>
+    <string name="save">Save</string>
+    <string name="type_income">income</string>
+    <string name="type_expense">expense</string>
+    <!-- %1$s=income/expense, %2$s=amount, %3$s=₫ -->
+    <string name="saved_type_amount">Saved %1$s: %2$s %3$s</string>
+
+    <string-array name="month_names">
+        <item>January</item>
+        <item>February</item>
+        <item>March</item>
+        <item>April</item>
+        <item>May</item>
+        <item>June</item>
+        <item>July</item>
+        <item>August</item>
+        <item>September</item>
+        <item>October</item>
+        <item>November</item>
+        <item>December</item>
+    </string-array>
+
+    <!-- Profile / common -->
+    <string name="guest_user">Guest</string>
+    <string name="default_user_name">User</string>
+
+    <string name="notif_on">Spending alerts enabled</string>
+    <string name="notif_off">Spending alerts disabled</string>
+
+    <string name="logout_confirm_title">Confirm logout</string>
+    <string name="logout_confirm_message">Are you sure you want to log out?</string>
+    <string name="signed_out">Signed out</string>
+
+    <string name="need_login_to_edit">You need to log in to edit your profile</string>
+    <string name="need_login_feature">You need to log in to use this feature</string>
+    <string name="login_with_provider">Your account is signed in with %1$s</string>
+    <string name="other_provider">another provider</string>
+
+    <string name="app_version_label">Version %1$s</string>
+    <string name="cannot_open_page">Unable to open page</string>
+    <string name="contact_subject">Expense Manager app support</string>
+    <string name="no_email_app">No email app found</string>
+
+    <string name="share_app_text">I am using this expense manager app: https://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_app_title">Share via</string>
+
+    <!-- Month picker -->
+    <string name="error_not_logged_in">You need to log in to view statistics</string>
+
+    <!-- Tips screen -->
+    <string name="tips_title">Spending Tips</string>
+    <string name="cat_all">All</string>
+    <string name="cat_daily">Daily</string>
+    <string name="cat_food">Food</string>
+    <string name="cat_bills">Bills</string>
+    <string name="cat_shopping">Shopping</string>
+    <string name="cat_savings">Savings</string>
+    <string name="cat_favorites">Favorites</string>
+
+    <string name="tips_no_fav">You have no favorite tips yet</string>
+    <string name="tips_added_fav">Added to favorites</string>
+    <string name="tips_removed_fav">Removed from favorites</string>
+    <string name="tips_favorite">Add to favorites</string>
+    <string name="tips_unfavorite">Remove from favorites</string>
+
+    <string name="dialog_close">Close</string>
+    <string name="login_required_stats">Please log in to view statistics</string>
+
+    <string name="action_edit">Edit</string>
+
+    <!-- App -->
+    <string name="app_name">Finly - Expense Manager</string>
+
+    <!-- Login / Register -->
+    <string name="email_hint">Email</string>
+    <string name="password_hint">Password</string>
+    <string name="forgot_password">Forgot password?</string>
+
+    <string name="register_button">Sign up</string>
+    <string name="username_hint">Display name</string>
+    <string name="confirm_password_hint">Confirm password</string>
+    <!-- Edit Profile Screen -->
+    <string name="edit_profile_title">Edit Profile</string>
+    <string name="edit_profile_subtitle">Update your personal information</string>
+
+    <string name="change_avatar">Change Avatar</string>
+
+    <string name="display_name_hint">Display name</string>
+
+    <string name="email_cannot_change">Email cannot be changed.</string>
+
+    <string name="cancel">Cancel</string>
+    <string name="save_changes">Save changes</string>
+    <!-- Change Password Screen -->
+    <string name="change_password_title">Change password</string>
+    <string name="change_password_subtitle">Update your password</string>
+
+    <string name="current_password_hint">Current password</string>
+    <string name="new_password_hint">New password</string>
+    <string name="confirm_new_password_hint">Confirm new password</string>
+
+    <string name="new_password_helper">At least 6 characters</string>
+
+    <string name="password_tip">
+        Tip: Use a strong password with uppercase, lowercase letters, numbers, and special characters.
+    </string>
+
+    <!-- Common buttons -->
+    <string name="change_password_button">Change password</string>
+
+    <string name="tips_random_desc">Random Tips</string>
+
+    <!-- Tips data -->
+    <string name="tip1_title">Automatically set aside 10% of income for savings</string>
+    <string name="tip1_desc">Easily build an emergency fund every month without overthinking.</string>
+    <string name="tip1_benefit">Have an emergency fund after 3–6 months</string>
+    <string name="tip1_howto">• Set up automatic transfers right after payday
+• Open a separate savings account
+• Gradually increase the rate to 15–20% when you get used to it</string>
+
+    <string name="tip2_title">The 50/30/20 rule</string>
+    <string name="tip2_desc">50% needs, 30% wants, 20% savings and investments.</string>
+    <string name="tip2_benefit">A sustainable financial balance</string>
+    <string name="tip2_howto">• 50% for rent, food, basic transport
+• 30% for entertainment, shopping, hobbies
+• 20% for long-term savings and investments</string>
+
+    <string name="tip6_title">Limit coffee spending each week</string>
+    <string name="tip6_desc">Spend at most 100,000₫ a week on drinks to control small but costly habits.</string>
+    <string name="tip6_benefit">Save 400–600k per month</string>
+    <string name="tip6_howto">• Buy coffee 2–3 times per week...
+• ...</string>
+
+    <string name="tip11_title">Cook at home 4–5 meals per week</string>
+    <string name="tip11_desc">Save 40–60% on food costs compared to eating out regularly.</string>
+    <string name="tip11_benefit">Save 2–3 million per month</string>
+    <string name="tip11_howto">• Plan weekly menus...
+• ...</string>
+
+    <string name="tip16_title">Unplug unused devices</string>
+    <string name="tip16_desc">Reduce your electricity bill by 10–15% by fully turning off devices on standby.</string>
+    <string name="tip16_benefit">Save 50–150k per month</string>
+    <string name="tip16_howto">• Use power strips with switches...
+• ...</string>
+
+    <string name="tip21_title">Make a list before going to the supermarket</string>
+    <string name="tip21_desc">Avoid buying unnecessary items and save 20–30%.</string>
+    <string name="tip21_benefit">Save 500k–1 million per month</string>
+    <string name="tip21_howto">• Check your fridge first...
+• ...</string>
+    <string name="tip_view_detail">Tap to see details</string>
+    <string name="arrow_right">→</string>
+    <string name="tips_header_title">💡 Smart money management tips</string>
+    <string name="tips_header_subtitle">Discover 15+ curated saving tips from financial experts</string>
+    <!-- Tips detail dialog -->
+    <string name="tip_detail_section_description">📝 Description</string>
+    <string name="tip_detail_section_benefit">💎 Benefit</string>
+    <string name="tip_detail_section_howto">✅ How to apply</string>
+
+    <!-- Statistics screen -->
+    <string name="stats_header_title">📊 Financial statistics</string>
+    <string name="stats_header_month_sample">Month: 12/2024</string>
+    <string name="stats_balance">Balance</string>
+    <string name="stats_bar_title">📈 Income &amp; expense chart</string>
+    <string name="stats_category_title">🎯 Details by category</string>
+    <string name="stats_loading">Loading data...</string>
+
+    <string name="category_other">Other</string>
+
+
+    <!-- HOME / DASHBOARD -->
+    <string name="home_balance_label">CURRENT BALANCE</string>
+    <string name="home_income_label">Income</string>
+    <string name="home_expense_label">Expense</string>
+    <string name="home_stats_detail_btn">VIEW DETAILED STATISTICS</string>
+
+    <!-- MONTH NAVIGATION -->
+    <string name="home_prev_month_cd">Previous month</string>
+    <string name="home_next_month_cd">Next month</string>
+
+    <!-- FAB & FORM -->
+    <string name="home_fab_add_cd">Add new transaction</string>
+    <string name="home_form_title">Add new transaction</string>
+    <string name="home_form_close_cd">Close</string>
+
+    <string name="home_amount_hint">Enter amount</string>
+    <string name="home_description_hint">Transaction description</string>
+    <string name="home_date_button">Choose transaction date</string>
+
+    <string name="common_cancel">Cancel</string>
+    <string name="home_save_transaction">Save transaction</string>
+
+    <!-- BANNER -->
+    <string name="banner1_title">Smart saving</string>
+    <string name="banner1_subtitle">Manage your spending effectively</string>
+
+    <string name="banner2_title">Track income &amp; expense</string>
+    <string name="banner2_subtitle">Simple and fast</string>
+
+    <string name="banner3_title">Detailed statistics</string>
+    <string name="banner3_subtitle">Analyze your personal finance</string>
+
+    <!-- ACCOUNT POPUP -->
+    <string name="account_view_profile">View profile</string>
+
+    <string name="cat_rent">Rent</string>
+    <string name="cat_electric">Electricity Bill</string>
+    <string name="cat_water">Water Bill</string>
+    <string name="cat_internet">Internet</string>
+    <string name="cat_transport">Transport</string>
+    <string name="cat_entertain">Entertainment</string>
+    <string name="cat_health">Health</string>
+    <string name="cat_education">Education</string>
+    <string name="cat_other">Others</string>
+
+
+    <!-- Category names (en) -->
+    <string name="cat_freelance">Freelance</string>
+    <string name="cat_other_income">Other income</string>
+
+    <!-- Income categories (en) -->
+    <string name="cat_salary">Salary</string>
+    <string name="cat_bonus">Bonus</string>
+    <string name="cat_investment">Investment</string>
+    <string name="cat_business">Business</string>
+
+    <string name="edit_transaction_title">Edit transaction</string>
+
+    <string name="hint_amount">Enter amount</string>
+    <string name="label_category">Category</string>
+    <string name="hint_note_optional">Notes (optional)</string>
+    <string name="hint_pick_date">Select transaction date</string>
+    <string name="common_ok">OK</string>
+
+    <!-- Nếu muốn prefix "VNĐ " -->
+    <string name="currency_vnd_short_with_space">VND </string>
+    <string name="prev_year">Next year</string>
+    <string name="next_year">Last year</string>
+    <!-- Bottom Sheet Options -->
+    <string name="options_title">Options</string>
+    <string name="transaction_description">Transaction Description</string>
+    <string name="transaction_amount_placeholder">1,000,000 VND</string>
+    <string name="category_label">Category</string>
+    <string name="date_label">Date</string>
+    <string name="dark_mode">Dark Mode</string>
+
+    <!-- Action Buttons -->
+    <string name="edit_button">Edit</string>
+    <string name="delete_button">Delete</string>
+    <string name="close_button">Close</string>
+
+    <!-- Transaction Types -->
+    <string name="transaction_type_expense">Expense</string>
+    <string name="transaction_type_income">Income</string>
+
+    <!-- Placeholders -->
+    <string name="unknown_category">Unknown</string>
+
+    <string name="cat_electricity">Electricity Bill</string>
+    <string name="cat_entertainment">Entertainment</string>
+    <string name="cat_other_expense">Other</string>
+
+    <!-- About Dialog -->
+    <string name="app_description">Smart expense management app that helps you track and control personal finances effectively.</string>
+    <string name="terms_of_service">Terms</string>
+    <string name="privacy_policy">Privacy</string>
+    <string name="contact_support">Support</string>
+    <string name="rate_app">Rate App</string>
+    <string name="share_app">Share App</string>
+
+    <string name="err_firestore_update">Error saving data</string>
+
+
+    <!-- Intro Screen -->
+    <string name="intro_title_1">Smart Expense Management</string>
+    <string name="intro_desc_1">Track all your expenses easily and intuitively. Financial control has never been this simple!</string>
+
+    <string name="intro_title_2">Detailed Analysis</string>
+    <string name="intro_desc_2">View detailed reports with visual charts. Understand where you\'re spending and optimize your budget.</string>
+
+    <string name="skip">Skip</string>
+    <string name="next">Next</string>
+    <string name="get_started">Get Started</string>
+    <!-- Logout -->
+    <string name="logout_confirm">Are you sure you want to logout?</string>
+    <string name="logout_success">Logged out successfully!</string>
+
+
+    <string name="budget_exceeded_title">Spending limit exceeded</string>
+    <string name="budget_exceeded_message_sample">
+    You have spent more than your configured limit. Please review your expenses this month.
+</string>
+    <string name="budget_exceeded_message_detail">
+    Your current spending is %1$s, while your limit is %2$s.
+</string>
+    <string name="budget_exceeded_percent_label">%1$d%% of limit</string>
+    <string name="view_statistics">View statistics</string>
+    <string name="close">Close</string>
+
+    <string name="overspend_title">Spending exceeds income</string>
+    <string name="overspend_message_detail">
+    Your total spending is %1$s, which is higher than your total income %2$s for this period.
+</string>
+    <string name="overspend_percent_label">%1$d%% of income</string>
+    <string name="view_details">View details</string>
+
+    <!-- Transaction Type Labels -->
+    <string name="expense_label">Expense</string>
+    <string name="income_label">Income</string>
+    <string name="overspend_title_with_month">Spend %1$s more than income</string>
+
+
+
 </resources>

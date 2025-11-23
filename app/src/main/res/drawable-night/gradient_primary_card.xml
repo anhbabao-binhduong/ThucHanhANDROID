@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!-- Gradient navy tối hơn, hợp với background_primary #0F172A -->
+    <gradient
+        android:type="linear"
+        android:angle="135"
+        android:startColor="#0B1120"
+        android:centerColor="#1D4ED8"
+        android:endColor="#1E293B"
+        android:centerX="0.5"
+        android:centerY="0.5" />
+
+    <corners android:radius="24dp" />
+</shape>

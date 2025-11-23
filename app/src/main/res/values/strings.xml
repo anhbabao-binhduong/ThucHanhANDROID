@@ -1,18 +1,390 @@
 <resources>
-    <string name="app_name">My Application</string>
-    <!--    activity_main-->
-    <string name="welcome_message">Chào mừng bạn đến ứng dụng!</string>
+    <!-- Bottom nav -->
+    <string name="nav_home">Trang chủ</string>
+    <string name="nav_stats">Thống kê</string>
+    <string name="nav_tips">Mẹo</string>
+    <string name="nav_account">Tài khoản</string>
 
-    <!--    activity_register-->
-    <string name="register_button">Đăng ký</string>
-    <string name="username_hint">Tên người dùng</string>
+    <!-- Profile -->
+    <string name="edit_profile">Chỉnh sửa hồ sơ</string>
+    <string name="security">Bảo mật &amp; mật khẩu</string>
+    <string name="notifications">Cảnh báo vượt chi tiêu</string>
+    <string name="language">Ngôn ngữ</string>
+    <string name="about">Giới thiệu</string>
+    <string name="login">Đăng nhập</string>
+    <string name="logout">Đăng xuất</string>
+    <string name="language_vi">Tiếng Việt</string>
+    <string name="language_en">English</string>
+    <string name="choose_language">Chọn ngôn ngữ</string>
+
+    <!-- Statistic -->
+    <string name="month_prefix">Tháng: %1$s</string>
+    <string name="dialog_cancel">Hủy</string>
+    <string name="dialog_confirm">Xong</string>
+    <string name="pie_expense">Chi tiêu</string>
+    <string name="pie_income">Thu nhập</string>
+    <string name="empty_expense">📝 Chưa có dữ liệu chi tiêu\n\n💡 Hãy bắt đầu ghi chép thu chi để theo dõi tài chính hiệu quả!</string>
+    <string name="empty_income">📝 Chưa có dữ liệu thu nhập\n\n💡 Hãy thêm các khoản thu để xem tỷ trọng theo nguồn!</string>
+    <string name="empty_chart">Chưa có dữ liệu</string>
+    <string name="center_total">Tổng</string>
+    <string name="label_income">Thu nhập</string>
+    <string name="label_expense">Chi tiêu</string>
+
+    <!-- Common -->
+    <string name="ok">OK</string>
+    <string name="no_data">Chưa có dữ liệu</string>
+    <string name="err_no_image_selected">Chưa chọn ảnh</string>
+    <string name="msg_uploading_image">Đang tải ảnh lên Cloudinary…</string>
+    <string name="msg_upload_success">Tải ảnh thành công</string>
+    <string name="err_upload_failed">Upload lỗi: %1$s</string>
+    <string name="err_display_name_required">Vui lòng nhập tên hiển thị</string>
+    <string name="msg_profile_updated">Cập nhật hồ sơ thành công</string>
+    <string name="err_generic">Lỗi: %1$s</string>
+
+    <string name="currency_vnd_short">VNĐ</string>
+    <string name="amount_with_unit">%1$s %2$s</string>
+
+    <string name="no_description">Không có mô tả</string>
+    <string name="dark_mode">Chế độ tối</string>
+    <string name="prev_year">Năm trước</string>
+    <string name="next_year">Năm sau</string>
+    <string name="dialog_save">Lưu</string>
+    <string name="edit_expense_title">Chỉnh sửa khoản chi</string>
+    <string name="common_ok">OK</string>
+
+    <string name="confirm_delete_title">Xác nhận xóa</string>
+    <string name="confirm_delete_message">Bạn có chắc muốn xóa “%1$s”?\n\nSố tiền: %2$s</string>
+    <string name="action_delete">Xóa</string>
+
+    <string name="toast_deleted_ok">Đã xóa thành công</string>
+    <string name="toast_deleted_fail">Lỗi: %1$s</string>
+    <string name="toast_updated_ok">Đã cập nhật thành công</string>
+
+    <string name="err_amount_invalid">Vui lòng nhập số tiền hợp lệ</string>
+    <string name="err_date_required">Vui lòng chọn ngày</string>
+
+
+    <!-- Income/Expense titles -->
+    <string name="edit_income_title">Chỉnh sửa khoản thu</string>
+    <!-- ========== SAVE TRANSACTION (VI) ========== -->
+
+
+    <!-- Tabs -->
+    <string name="tab_expense">Chi tiêu</string>
+    <string name="tab_income">Thu nhập</string>
+
+    <!-- Đăng nhập -->
+    <string name="need_login">Bạn cần đăng nhập để sử dụng chức năng này</string>
+
+    <!-- Save transaction -->
+    <string name="err_amount_too_large">Số tiền quá lớn</string>
+    <string name="pick_date_placeholder">Chọn ngày</string>
+    <string name="saving">Đang lưu...</string>
+    <string name="save">Lưu</string>
+    <string name="type_income">thu nhập</string>
+    <string name="type_expense">chi tiêu</string>
+    <!-- %1$s=thu nhập/chi tiêu, %2$s=số tiền, %3$s=₫ -->
+    <string name="saved_type_amount">Đã lưu %1$s: %2$s %3$s</string>
+    <string-array name="month_names">
+        <item>Tháng 1</item>
+        <item>Tháng 2</item>
+        <item>Tháng 3</item>
+        <item>Tháng 4</item>
+        <item>Tháng 5</item>
+        <item>Tháng 6</item>
+        <item>Tháng 7</item>
+        <item>Tháng 8</item>
+        <item>Tháng 9</item>
+        <item>Tháng 10</item>
+        <item>Tháng 11</item>
+        <item>Tháng 12</item>
+    </string-array>
+    <!-- Profile / common -->
+    <string name="guest_user">Khách</string>
+    <string name="default_user_name">Người dùng</string>
+
+    <string name="notif_on">Đã bật cảnh báo vượt chi tiêu</string>
+    <string name="notif_off">Đã tắt cảnh báo vượt chi tiêu</string>
+
+    <string name="logout_confirm_title">Xác nhận đăng xuất</string>
+    <string name="logout_confirm_message">Bạn có chắc chắn muốn đăng xuất?</string>
+    <string name="signed_out">Đã đăng xuất</string>
+
+    <string name="need_login_to_edit">Bạn cần đăng nhập để chỉnh sửa hồ sơ</string>
+    <string name="need_login_feature">Bạn cần đăng nhập để sử dụng chức năng này</string>
+    <string name="login_with_provider">Tài khoản của bạn đăng nhập bằng %1$s</string>
+    <string name="other_provider">nhà cung cấp khác</string>
+
+    <string name="app_version_label">Phiên bản %1$s</string>
+    <string name="cannot_open_page">Không thể mở trang</string>
+    <string name="contact_subject">Hỗ trợ ứng dụng Quản lý chi tiêu</string>
+    <string name="no_email_app">Không tìm thấy ứng dụng email</string>
+
+    <string name="share_app_text">Mình đang dùng app quản lý chi tiêu: https://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_app_title">Chia sẻ qua</string>
+    <!-- Month picker -->
+
+    <string name="error_not_logged_in">Bạn cần đăng nhập để xem thống kê</string>
+    <!-- Tips screen -->
+    <string name="tips_title">Mẹo chi tiêu</string>
+    <string name="cat_all">Tất cả</string>
+    <string name="cat_daily">Hàng ngày</string>
+    <string name="cat_food">Ăn uống</string>
+    <string name="cat_bills">Hóa đơn</string>
+    <string name="cat_shopping">Mua sắm</string>
+    <string name="cat_savings">Tiết kiệm</string>
+    <string name="cat_favorites">Yêu thích</string>
+
+    <string name="tips_no_fav">Chưa có mẹo nào trong danh sách yêu thích</string>
+    <string name="tips_added_fav">Đã thêm vào yêu thích</string>
+    <string name="tips_removed_fav">Đã xóa khỏi yêu thích</string>
+    <string name="tips_favorite">Thêm vào yêu thích</string>
+    <string name="tips_unfavorite">Bỏ khỏi yêu thích</string>
+
+    <string name="dialog_close">Đóng</string>
+    <string name="login_required_stats">Vui lòng đăng nhập để xem thống kê</string>
+
+    <string name="action_edit">Chỉnh sửa</string>
+    <!-- App -->
+    <string name="app_name">Finly - Quản lý chi tiêu</string>
+
+    <!-- Login / Register -->
     <string name="email_hint">Email</string>
     <string name="password_hint">Mật khẩu</string>
-    <string name="confirm_password_hint">Nhập lại mật khẩu</string>
-    <string name="already_have_account">Đã có tài khoản? Đăng nhập</string>
-
-    <!--    activity_login-->
-    <string name="login">Đăng nhập</string>
-    <string name="dont_have_account">Chưa có tài khoản? Đăng ký</string>
     <string name="forgot_password">Quên mật khẩu?</string>
+
+    <string name="register_button">Đăng ký</string>
+    <string name="username_hint">Tên hiển thị</string>
+    <string name="confirm_password_hint">Nhập lại mật khẩu</string>
+    <!-- Edit Profile Screen -->
+    <string name="edit_profile_title">Chỉnh sửa hồ sơ</string>
+    <string name="edit_profile_subtitle">Cập nhật thông tin cá nhân của bạn</string>
+
+    <string name="change_avatar">Đổi ảnh đại diện</string>
+
+    <string name="display_name_hint">Tên hiển thị</string>
+
+    <string name="email_cannot_change">Email không thể thay đổi.</string>
+
+    <string name="cancel">Hủy</string>
+    <string name="save_changes">Lưu thay đổi</string>
+    <!-- Change Password Screen -->
+    <string name="change_password_title">Đổi mật khẩu</string>
+    <string name="change_password_subtitle">Cập nhật mật khẩu của bạn</string>
+
+    <string name="current_password_hint">Mật khẩu hiện tại</string>
+    <string name="new_password_hint">Mật khẩu mới</string>
+    <string name="confirm_new_password_hint">Xác nhận mật khẩu mới</string>
+
+    <string name="new_password_helper">Tối thiểu 6 ký tự</string>
+
+    <string name="password_tip">
+        Mẹo: Sử dụng mật khẩu mạnh kết hợp chữ hoa, chữ thường, số và ký tự đặc biệt.
+    </string>
+
+    <!-- Nút dùng chung -->
+    <string name="change_password_button">Đổi mật khẩu</string>
+
+    <string name="tips_random_desc">Mẹo ngẫu nhiên</string>
+
+    <!-- Tips data -->
+    <string name="tip1_title">Tự động trích 10% thu nhập vào tiết kiệm</string>
+    <string name="tip1_desc">Dễ dàng tạo khoản dự phòng mỗi tháng mà không cần suy nghĩ nhiều.</string>
+    <string name="tip1_benefit">Có quỹ khẩn cấp sau 3-6 tháng</string>
+    <string name="tip1_howto">• Cài đặt chuyển tiền tự động ngay sau ngày lương
+• Mở tài khoản tiết kiệm riêng
+• Tăng tỷ lệ lên 15-20% khi quen</string>
+
+    <string name="tip2_title">Quy tắc 50/30/20</string>
+    <string name="tip2_desc">50% nhu cầu thiết yếu, 30% chi tiêu cá nhân, 20% tiết kiệm và đầu tư.</string>
+    <string name="tip2_benefit">Cân bằng tài chính bền vững</string>
+    <string name="tip2_howto">• 50% cho thuê nhà, ăn uống, giao thông cơ bản
+• 30% cho giải trí, shopping, sở thích
+• 20% cho tiết kiệm và đầu tư dài hạn</string>
+
+    <string name="tip6_title">Giới hạn chi tiêu cà phê mỗi tuần</string>
+    <string name="tip6_desc">Dành tối đa 100.000đ cho đồ uống mỗi tuần để kiểm soát thói quen nhỏ mà tốn nhiều.</string>
+    <string name="tip6_benefit">Tiết kiệm 400-600k/tháng</string>
+    <string name="tip6_howto">• Mua cà phê 2-3 lần/tuần...
+• ...</string>
+
+    <string name="tip11_title">Nấu ăn tại nhà 4-5 bữa/tuần</string>
+    <string name="tip11_desc">Tiết kiệm 40-60% chi phí ăn uống so với đi nhà hàng thường xuyên.</string>
+    <string name="tip11_benefit">Tiết kiệm 2-3 triệu/tháng</string>
+    <string name="tip11_howto">• Lên thực đơn tuần...
+• ...</string>
+
+    <string name="tip16_title">Rút phích cắm thiết bị không dùng</string>
+    <string name="tip16_desc">Giảm 10-15% hóa đơn tiền điện bằng cách tắt nguồn hoàn toàn thiết bị chờ.</string>
+    <string name="tip16_benefit">Giảm 50-150k/tháng</string>
+    <string name="tip16_howto">• Dùng ổ cắm có công tắc...
+• ...</string>
+
+    <string name="tip21_title">Lập danh sách trước khi đi siêu thị</string>
+    <string name="tip21_desc">Tránh mua đồ không cần thiết, tiết kiệm 20-30%.</string>
+    <string name="tip21_benefit">Tiết kiệm 500k-1tr/tháng</string>
+    <string name="tip21_howto">• Kiểm tra tủ lạnh...
+• ...</string>
+
+    <string name="tip_view_detail">Nhấn để xem chi tiết</string>
+    <string name="arrow_right">→</string>
+    <string name="tips_header_title">💡 Mẹo giúp bạn quản lý tiền thông minh hơn</string>
+    <string name="tips_header_subtitle">Khám phá 15+ mẹo tiết kiệm được chọn lọc từ chuyên gia tài chính</string>
+    <string name="tip_detail_section_description">📝 Mô tả</string>
+    <string name="tip_detail_section_benefit">💎 Lợi ích</string>
+    <string name="tip_detail_section_howto">✅ Cách thực hiện</string>
+
+    <!-- Statistics screen -->
+    <string name="stats_header_title">📊 Thống kê tài chính</string>
+    <string name="stats_header_month_sample">Tháng: 12/2024</string>
+    <string name="stats_balance">Số dư</string>
+    <string name="stats_bar_title">📈 Biểu đồ Thu Chi</string>
+    <string name="stats_category_title">🎯 Chi tiết theo danh mục</string>
+    <string name="stats_loading">Đang tải dữ liệu...</string>
+
+    <string name="category_other">Khác</string>
+
+
+    <!-- HOME / DASHBOARD -->
+    <string name="home_balance_label">SỐ DƯ HIỆN TẠI</string>
+    <string name="home_income_label">Thu nhập</string>
+    <string name="home_expense_label">Chi tiêu</string>
+    <string name="home_stats_detail_btn">XEM THỐNG KÊ CHI TIẾT</string>
+
+    <!-- MONTH NAVIGATION -->
+    <string name="home_prev_month_cd">Tháng trước</string>
+    <string name="home_next_month_cd">Tháng sau</string>
+
+    <!-- FAB & FORM -->
+    <string name="home_fab_add_cd">Thêm giao dịch mới</string>
+    <string name="home_form_title">Thêm giao dịch mới</string>
+    <string name="home_form_close_cd">Đóng</string>
+
+    <string name="home_amount_hint">Nhập số tiền</string>
+    <string name="home_description_hint">Mô tả giao dịch</string>
+    <string name="home_date_button">Chọn ngày giao dịch</string>
+
+    <string name="common_cancel">Hủy</string>
+    <string name="home_save_transaction">Lưu giao dịch</string>
+
+    <!-- BANNER -->
+    <string name="banner1_title">Tiết kiệm thông minh</string>
+    <string name="banner1_subtitle">Quản lý chi tiêu hiệu quả</string>
+
+    <string name="banner2_title">Theo dõi thu chi</string>
+    <string name="banner2_subtitle">Dễ dàng và nhanh chóng</string>
+
+    <string name="banner3_title">Thống kê chi tiết</string>
+    <string name="banner3_subtitle">Phân tích tài chính cá nhân</string>
+
+    <!-- ACCOUNT POPUP -->
+    <string name="account_view_profile">Xem hồ sơ</string>
+
+    <string name="cat_rent">Thuê nhà</string>
+    <string name="cat_electric">Hóa đơn điện</string>
+    <string name="cat_water">Hóa đơn nước</string>
+    <string name="cat_internet">Internet</string>
+    <string name="cat_transport">Di chuyển</string>
+    <string name="cat_entertain">Giải trí</string>
+    <string name="cat_health">Y tế</string>
+    <string name="cat_education">Giáo dục</string>
+    <string name="cat_other">Khác</string>
+
+    <!-- Income categories (vi) -->
+    <string name="cat_salary">Lương</string>
+    <string name="cat_bonus">Thưởng</string>
+    <string name="cat_investment">Đầu tư</string>
+    <string name="cat_business">Kinh doanh</string>
+    <string name="cat_freelance">Freelance</string>
+    <string name="cat_other_income">Thu nhập khác</string>
+
+
+    <string name="edit_transaction_title">Chỉnh sửa giao dịch</string>
+
+    <string name="hint_amount">Nhập số tiền</string>
+    <string name="label_category">Danh mục</string>
+    <string name="hint_note_optional">Ghi chú (tùy chọn)</string>
+    <string name="hint_pick_date">Chọn ngày giao dịch</string>
+
+    <!-- Nếu muốn prefix "VNĐ " -->
+    <string name="currency_vnd_short_with_space">VNĐ </string>
+
+    <!-- Bottom Sheet Options -->
+    <string name="options_title">Tùy chọn</string>
+    <string name="transaction_description">Mô tả giao dịch</string>
+    <string name="transaction_amount_placeholder">1.000.000 VNĐ</string>
+    <string name="category_label">Danh mục</string>
+    <string name="date_label">Ngày</string>
+
+    <!-- Action Buttons -->
+    <string name="edit_button">Chỉnh sửa</string>
+    <string name="delete_button">Xóa</string>
+    <string name="close_button">Đóng</string>
+
+    <!-- Transaction Types -->
+    <string name="transaction_type_expense">Chi tiêu</string>
+    <string name="transaction_type_income">Thu nhập</string>
+
+    <!-- Placeholders -->
+    <string name="unknown_category">Không xác định</string>
+
+    <string name="cat_electricity">Hóa đơn tiền điện</string>
+    <string name="cat_entertainment">Giải Trí</string>
+    <string name="cat_other_expense">Khác</string>
+
+
+    <!-- About Dialog -->
+    <string name="app_description">Ứng dụng quản lý chi tiêu thông minh, giúp bạn theo dõi và kiểm soát tài chính cá nhân hiệu quả.</string>
+    <string name="terms_of_service">Điều khoản</string>
+    <string name="privacy_policy">Bảo mật</string>
+    <string name="contact_support">Hỗ trợ</string>
+    <string name="rate_app">Đánh giá</string>
+    <string name="share_app">Chia sẻ ứng dụng</string>
+
+    <!-- Edit Profile -->
+    <string name="err_firestore_update">Lỗi lưu dữ liệu</string>
+
+
+    <!-- Intro Screen -->
+    <string name="intro_title_1">Quản Lý Chi Tiêu Thông Minh</string>
+    <string name="intro_desc_1">Theo dõi mọi khoản chi tiêu của bạn một cách dễ dàng và trực quan. Kiểm soát tài chính chưa bao giờ đơn giản đến thế!</string>
+
+    <string name="intro_title_2">Phân Tích Chi Tiết</string>
+    <string name="intro_desc_2">Xem báo cáo chi tiết với biểu đồ trực quan. Hiểu rõ bạn đang chi tiêu vào đâu và tối ưu hóa ngân sách của mình.</string>
+
+    <string name="skip">Bỏ qua</string>
+    <string name="next">Tiếp theo</string>
+    <string name="get_started">Bắt Đầu Ngay</string>
+
+    <!-- Logout -->
+    <string name="logout_confirm">Bạn có chắc muốn đăng xuất?</string>
+    <string name="logout_success">Đã đăng xuất!</string>
+
+
+    <string name="budget_exceeded_title">Vượt hạn mức chi tiêu</string>
+    <string name="budget_exceeded_message_sample">
+    Bạn đã chi tiêu vượt quá hạn mức đã đặt. Hãy xem lại các khoản chi trong tháng này.
+</string>
+    <string name="budget_exceeded_message_detail">
+    Tổng chi hiện tại là %1$s, trong khi hạn mức bạn đặt là %2$s.
+</string>
+    <string name="budget_exceeded_percent_label">%1$d%% hạn mức</string>
+    <string name="view_statistics">Xem thống kê</string>
+    <string name="close">Đóng</string>
+
+    <string name="overspend_title">Chi tiêu vượt thu nhập</string>
+    <string name="overspend_message_detail">
+    Tổng chi tiêu hiện tại là %1$s, đã lớn hơn tổng thu nhập %2$s trong kỳ này.
+</string>
+    <string name="overspend_percent_label">%1$d%% so với thu nhập</string>
+    <string name="view_details">Xem chi tiết</string>
+
+
+
+    <!-- Transaction Type Labels -->
+    <string name="expense_label">Chi</string>
+    <string name="income_label">Thu</string>
+    <string name="overspend_title_with_month">Chi tiêu %1$s vượt thu nhập</string>
+
+
 </resources>

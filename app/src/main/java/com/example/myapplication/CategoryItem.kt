@@ -1,13 +1,8 @@
+// app/src/main/java/com/example/myapplication/CategoryItem.kt
 package com.example.myapplication
 
-import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-
-class CategoryItem : AppCompatActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-    }
-}
+data class CategoryItem(
+    val id: String,
+    val name: String,
+    val icon: Int
+)

@@ -2,21 +2,20 @@
     <item
         android:id="@+id/nav_home"
         android:icon="@drawable/ic_home"
-        android:title="Trang chủ" />
+        android:title="@string/nav_home" />
 
     <item
         android:id="@+id/nav_statistics"
         android:icon="@drawable/chart"
-        android:title="Thống kê" />
+        android:title="@string/nav_stats" />
 
 
     <item
-        android:id="@+id/nav_budget"
-        android:icon="@drawable/ic_budget"
-        android:title="Ngân sách" />
-
+        android:id="@+id/nav_tips"
+        android:icon="@drawable/ic_tipss"
+        android:title="@string/nav_tips" />
     <item
         android:id="@+id/nav_account"
         android:icon="@drawable/ic_account"
-        android:title="Tài khoản" />
+        android:title="@string/nav_account" />
 </menu>

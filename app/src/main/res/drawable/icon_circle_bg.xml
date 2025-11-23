@@ -1,4 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<selector xmlns:android="http://schemas.android.com/apk/res/android">
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
 
-</selector>
+    <!-- Gradient background - Bright & Fresh -->
+    <gradient
+        android:startColor="#A8EDEA"
+        android:endColor="#FED6E3"
+        android:angle="135" />
+
+    <!-- Shadow effect -->
+    <stroke
+        android:width="0dp"
+        android:color="#00000000" />
+</shape>

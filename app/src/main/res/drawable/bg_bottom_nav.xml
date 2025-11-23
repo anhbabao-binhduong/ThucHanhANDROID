@@ -1,13 +1,25 @@
-<shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Nền trắng -->
-    <solid android:color="#FFFFFF"/>
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Shadow nhẹ -->
+    <item android:top="0dp" android:left="0dp" android:right="0dp" android:bottom="0dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#1A000000" />
+            <size android:height="2dp" />
+        </shape>
+    </item>
 
-    <!-- Bỏ bo góc -->
-    <corners android:radius="0dp"/>
+    <!-- Viền trên -->
+    <item android:top="2dp" android:left="0dp" android:right="0dp" android:bottom="0dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#F3F4F6" />
+            <size android:height="1dp" />
+        </shape>
+    </item>
 
-    <!-- Bỏ viền -->
-    <stroke android:width="0dp" android:color="@android:color/transparent"/>
-
-    <!-- Bỏ padding -->
-    <padding android:left="0dp" android:top="0dp" android:right="0dp" android:bottom="0dp"/>
-</shape>
+    <!-- Nền trắng của bạn -->
+    <item android:top="3dp" android:left="0dp" android:right="0dp" android:bottom="0dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#FFFFFF" />
+        </shape>
+    </item>
+</layer-list>

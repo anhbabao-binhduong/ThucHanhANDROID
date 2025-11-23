@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Nền gradient navy đậm hơn -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="linear"
+                android:angle="315"
+                android:startColor="#020617"
+            android:centerColor="#0F172A"
+            android:endColor="#1E293B" />
+        </shape>
+    </item>
+
+    <!-- Vệt sáng radial ở góc trên phải (blur nhẹ) -->
+    <item android:gravity="top|end">
+        <shape android:shape="oval">
+            <size android:width="500dp" android:height="500dp" />
+            <gradient
+                android:type="radial"
+                android:gradientRadius="250dp"
+                android:centerX="0.7"
+                android:centerY="0.3"
+                android:startColor="#33FFFFFF"
+            android:endColor="#00000000" />
+        </shape>
+    </item>
+
+    <!-- Vệt sáng radial nhỏ ở dưới trái -->
+    <item android:gravity="bottom|start" android:bottom="80dp">
+        <shape android:shape="oval">
+            <size android:width="320dp" android:height="320dp" />
+            <gradient
+                android:type="radial"
+                android:gradientRadius="160dp"
+                android:centerX="0.3"
+                android:centerY="0.7"
+                android:startColor="#1AFFFFFF"
+                android:endColor="#00000000" />
+        </shape>
+    </item>
+
+</layer-list>

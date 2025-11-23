@@ -1,3 +1,93 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
+
+    <!-- TextInputLayout Filled -->
+    <style name="Widget.MyApplication.TextInputLayout.Filled"
+        parent="Widget.Material3.TextInputLayout.FilledBox">
+        <item name="boxBackgroundColor">#F7FAFF</item>
+        <item name="boxStrokeColor">#4F8BFF</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="hintTextColor">#6B7280</item>
+    </style>
+    <style name="Profile" />
+    <!-- EditText text style -->
+    <style name="TextAppearance.MyApplication.EditText"
+        parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textColor">#0F172A</item>
+        <item name="android:textColorHint">#94A3B8</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="TabTextAppearance" parent="TextAppearance.Design.Tab">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">#64748B</item> <!-- màu xám nhạt -->
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <!-- Text khi item BottomNavigationView được chọn -->
+    <style name="BottomNavTextActive" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">#1548A4</item>
+    </style>
+
+    <style name="RoundedAvatar">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">42dp</item>
+    </style>
+
+    <!-- Row profile -->
+    <style name="Profile.Row">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">56dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+    </style>
+
+    <style name="Profile.RowIcon">
+        <item name="android:layout_width">20dp</item>
+        <item name="android:layout_height">20dp</item>
+        <item name="android:tint">#64748B</item>
+    </style>
+
+    <style name="Profile.RowText">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textColor">#0F172A</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:paddingStart">12dp</item>
+    </style>
+
+    <style name="Profile.RowChevron">
+        <item name="android:layout_width">20dp</item>
+        <item name="android:layout_height">20dp</item>
+        <item name="android:tint">#94A3B8</item>
+    </style>
+
+    <style name="Profile.Divider">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:background">#F1F5F9</item>
+        <item name="android:layout_marginStart">44dp</item>
+    </style>
+
+    <style name="RoundedImageView">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <style name="CircleImageView">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <style name="NoIndicator" parent="">
+        <item name="android:color">@android:color/transparent</item>
+        <item name="android:alpha">0</item>
+    </style>
+
 </resources>

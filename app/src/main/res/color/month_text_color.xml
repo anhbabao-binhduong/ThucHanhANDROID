@@ -1,4 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-  
+    <!-- Selected state: white text on blue background -->
+    <item android:color="@color/white" android:state_selected="true" />
+
+    <!-- Enabled/Default state: bright white for dark mode -->
+    <item android:color="@color/text_primary" android:state_enabled="true" />
+
+    <!-- Disabled state: muted gray -->
+    <item android:color="@color/text_disabled" android:state_enabled="false" />
+
+    <!-- Fallback -->
+    <item android:color="@color/text_primary" />
 </selector>
